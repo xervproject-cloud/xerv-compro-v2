@@ -40,7 +40,7 @@ export function HomeIntro() {
           <div className="dock-foil" aria-hidden="true" />
           <a
             className="dock-status"
-            href="mailto:xerv.project@gmail.com"
+            href="mailto:business@xerv-project.id"
             aria-label="Q4 — two seats open, email to start"
           >
             <span className="pulse" aria-hidden="true" />

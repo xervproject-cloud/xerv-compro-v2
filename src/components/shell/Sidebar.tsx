@@ -10,9 +10,10 @@ import type { Navbar } from "@/lib/types";
 type SidebarProps = {
   navbar: Navbar;
   workName?: string;
+  hiddenSections?: string[];
 };
 
-export function Sidebar({ navbar, workName }: SidebarProps) {
+export function Sidebar({ navbar, workName, hiddenSections = [] }: SidebarProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPathname, setMenuPathname] = useState(pathname);
@@ -173,14 +174,16 @@ export function Sidebar({ navbar, workName }: SidebarProps) {
                       <span className="nav-dot" aria-hidden="true" />
                     </div>
                     <ul className="subnav" aria-label="Case study sections">
-                      {navbar.workDetailSubnav.map((link) => (
+                      {navbar.workDetailSubnav
+                        .filter((link) => !hiddenSections.includes(link.id))
+                        .map((link, i) => (
                         <li key={link.id}>
                           <a
                             className="subnav-link"
                             href={link.href}
                             data-scrollspy={link.id}
                           >
-                            <span className="subnav-index">{link.index}</span>
+                            <span className="subnav-index">{String(i + 1).padStart(2, "0")}</span>
                             <span className="subnav-rule" aria-hidden="true">
                               <i />
                             </span>

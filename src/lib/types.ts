@@ -39,7 +39,7 @@ export type Work = {
   solutions: TextBlock[];
   challenges: TextBlock[];
   approach: TextBlock[];
-  quote: Quote;
+  quote: Quote | null;
   results: ResultStat[];
   featuredOnHome: boolean;
   homeFeaturedOrder: number | null;

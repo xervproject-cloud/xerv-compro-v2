@@ -36,10 +36,10 @@ export default async function WorkDetailPage({ params }: PageProps) {
   const related = getAdjacentWorks(slug);
 
   return (
-    <SiteShell workName={work.short}>
+    <SiteShell workName={work.short} hiddenSections={work.quote ? [] : ["quote"]}>
       <WorkOverview work={work} />
       <WorkChallenges work={work} />
-      <WorkQuote work={work} />
+      {work.quote ? <WorkQuote quote={work.quote} /> : null}
       <WorkSolutions work={work} />
       <WorkResults work={work} />
       <WorkRelated related={related} />

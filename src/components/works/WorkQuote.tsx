@@ -1,10 +1,10 @@
-import type { Work } from "@/lib/types";
+import type { Quote } from "@/lib/types";
 
 type WorkQuoteProps = {
-  work: Work;
+  quote: Quote;
 };
 
-export function WorkQuote({ work }: WorkQuoteProps) {
+export function WorkQuote({ quote }: WorkQuoteProps) {
   return (
     <section
       className="section cs-quote"
@@ -13,10 +13,10 @@ export function WorkQuote({ work }: WorkQuoteProps) {
       data-tone-end="#1A1238"
     >
       <blockquote>
-        <p className="lead">{work.quote.lead}</p>
+        <p className="lead">{quote.lead}</p>
         <footer>
-          <cite>{work.quote.name}</cite>
-          <span>{work.quote.role}</span>
+          <cite>{quote.name}</cite>
+          <span>{quote.role}</span>
         </footer>
       </blockquote>
     </section>

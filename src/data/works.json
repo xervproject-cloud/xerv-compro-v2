@@ -12,20 +12,20 @@
     "industry": "Architecture",
     "location": "Indonesia",
     "headline": "A studio site for NARK+",
-    "dek": "Company profile for an architecture practice. Role and year are from the 2025 profile; the long write-up is still to be filled.",
-    "home": "Company profile for an architecture studio \u2014 web development, 2024.",
+    "dek": "Company-profile website for NARK+ Architect, an architecture practice in Indonesia. Dassein designed it in Figma; we built it on WordPress and Elementor.",
+    "home": "Company profile for an architecture studio, built on WordPress and Elementor from Dassein's Figma design.",
     "results": [
       {
-        "label": "Organic search traffic",
-        "stat": "+41%"
+        "label": "Delivered",
+        "stat": "Company-profile website"
       },
       {
-        "label": "Studio inquiries / quarter",
-        "stat": "12"
+        "label": "Design partner",
+        "stat": "Dassein"
       },
       {
-        "label": "Core Web Vitals pass",
-        "stat": "100%"
+        "label": "Platform",
+        "stat": "WordPress + Elementor"
       }
     ],
     "unsafe_pdf": true,
@@ -36,33 +36,20 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "NARK+ needed a company-profile website that presents the practice and its projects to prospective clients."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "Dassein owned the design in Figma, and the studio needed to update its own content after launch without a developer in the loop."
       }
     ],
     "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
+      "lead": "Their team of highly skilled developers delivered outstanding results with impressive speed, translating our vision into a visually stunning and seamlessly functional website.",
+      "name": "NARK+ Architect",
+      "role": "Client"
     },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "approach": [],
     "featuredOnHome": true,
     "homeFeaturedOrder": 0,
     "alsoDelivered": false,
@@ -71,12 +58,12 @@
     "worksFeaturedOrder": null,
     "solutions": [
       {
-        "title": "We made a studio site for NARK+",
-        "body": "XERV delivered the company-profile website for NARK+ Architect. Our role was web development, in 2024."
+        "title": "We made Dassein's Figma design live",
+        "body": "XERV developed the company-profile website for NARK+ Architect, translating Dassein's Figma design into a responsive, working site."
       },
       {
-        "title": "We made it ready for incoming clients",
-        "body": "Placeholder \u2014 stack, information architecture, and what the studio needed the site to do for incoming clients. Do not reuse the Miliki Rumah / Bluehouse paragraphs from the PDF."
+        "title": "We made it editable by the studio",
+        "body": "Built on WordPress and Elementor, so the NARK+ team can publish projects and update pages themselves."
       }
     ]
   },
@@ -97,16 +84,16 @@
     "home": "Dassein's own UI/UX, translated into a live site on Golang and Next.js.",
     "results": [
       {
-        "label": "Organic search traffic",
-        "stat": "+42%"
+        "label": "Delivered",
+        "stat": "Company-profile website"
       },
       {
-        "label": "Avg. session duration",
-        "stat": "2.4\u00d7"
+        "label": "Built from",
+        "stat": "Dassein's own UI/UX"
       },
       {
-        "label": "Bounce rate",
-        "stat": "\u221228%"
+        "label": "Stack",
+        "stat": "Golang + Next.js"
       }
     ],
     "images": [
@@ -115,33 +102,20 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "Dassein designs UI/UX and digital experiences for other brands. Their own site had to prove that craft, so it needed to look exactly like the designs they made."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "The build had to stay faithful to Dassein's own UI/UX, stay fast, and be responsive across devices, because the site is their portfolio."
       }
     ],
     "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
+      "lead": "Xerv is more than just a web developer; they are open to discussion, have a positive attitude, and the most important thing is that they are able to solve our problem using a variety of ways.",
+      "name": "Shani",
+      "role": "CEO, Dassein DB Branding Studio"
     },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "approach": [],
     "featuredOnHome": true,
     "homeFeaturedOrder": 1,
     "alsoDelivered": false,
@@ -169,23 +143,23 @@
     "services": [
       "web"
     ],
-    "industry": "Brand / studio",
+    "industry": "Strategy consulting",
     "location": "Indonesia",
     "headline": "Mores, built with Dassein",
-    "dek": "A company-profile site developed with Dassein: they designed, we shipped \u2014 Golang and Next.js, aligned to the brand.",
+    "dek": "Company-profile website for Mores Strategics, an Indonesian strategy consultancy. Dassein designed it; we built it on Golang and Next.js.",
     "home": "Company profile built with Dassein \u2014 they designed, we developed on Golang and Next.js.",
     "results": [
       {
-        "label": "Inbound inquiries",
-        "stat": "+35%"
+        "label": "Delivered",
+        "stat": "Company-profile website"
       },
       {
-        "label": "Pages indexed",
-        "stat": "18"
+        "label": "Design partner",
+        "stat": "Dassein"
       },
       {
-        "label": "Time to first contentful paint",
-        "stat": "0.9s"
+        "label": "Stack",
+        "stat": "Golang + Next.js"
       }
     ],
     "images": [
@@ -195,33 +169,16 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "Mores Strategics is a Jakarta-based strategy consultancy that combines data analysis, technology and ethnographic research. They needed a company-profile website that communicates that approach and their services."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "Dassein owned the UI/UX. Our job was to translate their design into a working site without losing the brand along the way."
       }
     ],
-    "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
-    },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "quote": null,
+    "approach": [],
     "featuredOnHome": true,
     "homeFeaturedOrder": 2,
     "alsoDelivered": false,
@@ -231,7 +188,7 @@
     "solutions": [
       {
         "title": "We made Mores' site from Dassein's UI",
-        "body": "XERV developed a company-profile website for Mores to establish a strong digital presence. The project was a collaboration with Dassein: Dassein provided the UI/UX, and XERV translated it into a fully functional website."
+        "body": "XERV developed a company-profile website for Mores Strategics, a strategy consultancy, to establish a strong digital presence. The project was a collaboration with Dassein: Dassein provided the UI/UX, and XERV translated it into a fully functional website."
       },
       {
         "title": "We made the brand hold on Golang and Next.js",
@@ -256,16 +213,16 @@
     "home": "Company profile for a consulting practice, on WordPress and Elementor.",
     "results": [
       {
-        "label": "Pages published without a ticket",
-        "stat": "100%"
+        "label": "Delivered",
+        "stat": "Company-profile website"
       },
       {
-        "label": "Time to publish a page",
-        "stat": "<15 min"
+        "label": "Platform",
+        "stat": "WordPress + Elementor"
       },
       {
-        "label": "Organic search traffic",
-        "stat": "+29%"
+        "label": "Content updates",
+        "stat": "Handled in-house"
       }
     ],
     "images": [
@@ -274,33 +231,16 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "Evlogia Advisory needed a professional site where potential clients can learn about the firm's expertise, team and services."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "The team had to be able to update content and layout themselves, without waiting on a developer for every change."
       }
     ],
-    "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
-    },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "quote": null,
+    "approach": [],
     "featuredOnHome": true,
     "homeFeaturedOrder": 3,
     "alsoDelivered": false,
@@ -335,16 +275,16 @@
     "home": "Property listing platform with a KPR estimation calculator, built in Golang and Next.js.",
     "results": [
       {
-        "label": "Listing-to-inquiry conversion",
-        "stat": "+22%"
+        "label": "Delivered",
+        "stat": "Listings + KPR calculator"
       },
       {
-        "label": "KPR estimates started",
-        "stat": "1.2k"
+        "label": "Started from",
+        "stat": "Figma designs"
       },
       {
-        "label": "Time to a KPR estimate",
-        "stat": "2 min"
+        "label": "Stack",
+        "stat": "Golang + Next.js"
       }
     ],
     "images": [
@@ -354,33 +294,16 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "Miliki Rumah, a real estate company, needed more than a company profile: a place for buyers to browse available properties with specifications, images and pricing."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "Buyers needed to understand financing before they enquired, so a KPR estimate had to be part of the visit instead of a separate conversation."
       }
     ],
-    "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
-    },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "quote": null,
+    "approach": [],
     "featuredOnHome": true,
     "homeFeaturedOrder": 4,
     "alsoDelivered": false,
@@ -415,16 +338,16 @@
     "home": "An Android SDK for Flagship Short, enabling seamless short-video functionality \u2014 ads, explore mode and channels \u2014 droppable into any application.",
     "results": [
       {
-        "label": "Host apps using the SDK",
-        "stat": "3"
+        "label": "Delivered",
+        "stat": "Android SDK"
       },
       {
-        "label": "Time to first integration",
-        "stat": "<5 days"
+        "label": "Features",
+        "stat": "Ads, explore, channels"
       },
       {
-        "label": "Crash-free sessions",
-        "stat": "99.4%"
+        "label": "Client",
+        "stat": "San Antonio, US"
       }
     ],
     "images": [
@@ -434,33 +357,20 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "Flagship Short, based in San Antonio, wanted short-video functionality that other Android apps could add without building it themselves."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "It had to ship as an SDK that drops into any host application, with ads, explore mode and channels included."
       }
     ],
     "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
+      "lead": "El was amazing to work with. Extremely collaborative and resourceful.",
+      "name": "Flagship Short",
+      "role": "Client review, Upwork"
     },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "approach": [],
     "featuredOnHome": false,
     "homeFeaturedOrder": null,
     "alsoDelivered": true,
@@ -496,16 +406,16 @@
     "home": "A school pick-up and drop-off service built end to end: back-end, back-office, Android and iOS.",
     "results": [
       {
-        "label": "On-time pick-ups",
-        "stat": "+31%"
+        "label": "Scope",
+        "stat": "Full product, end to end"
       },
       {
-        "label": "Routes coordinated",
-        "stat": "40+"
+        "label": "Platforms",
+        "stat": "Android + iOS"
       },
       {
-        "label": "Platforms shipped",
-        "stat": "2"
+        "label": "Also built",
+        "stat": "Back-end + back-office"
       }
     ],
     "images": [
@@ -516,33 +426,20 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "School Ryde, a school pick-up and drop-off service in San Ramon, needed its whole product built, not a single app."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "Parents, drivers and operators each needed their own surface, so the back-end, the back-office and both mobile apps had to work as one system."
       }
     ],
     "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
+      "lead": "Great team collaboration and delivered project on time.",
+      "name": "School Ryde",
+      "role": "Client review, Upwork"
     },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "approach": [],
     "featuredOnHome": false,
     "homeFeaturedOrder": null,
     "alsoDelivered": true,
@@ -573,16 +470,16 @@
     "home": "An Australian wellness brand. We designed a site around clarity, transparency and an intuitive shopping journey.",
     "results": [
       {
-        "label": "Checkout conversion",
-        "stat": "+18%"
+        "label": "Delivered",
+        "stat": "Website UI/UX design"
       },
       {
-        "label": "Steps to purchase",
-        "stat": "3"
+        "label": "Focus",
+        "stat": "Shopping journey"
       },
       {
-        "label": "Mobile bounce rate",
-        "stat": "\u221221%"
+        "label": "Client",
+        "stat": "Australia"
       }
     ],
     "images": [
@@ -592,33 +489,16 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "Frank Simple sells high-quality supplements without unnecessary markups. The website had to make that mission obvious."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "Clarity and transparency had to carry through the whole shopping journey, from first visit to checkout."
       }
     ],
-    "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
-    },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "quote": null,
+    "approach": [],
     "featuredOnHome": false,
     "homeFeaturedOrder": null,
     "alsoDelivered": false,
@@ -653,16 +533,16 @@
     "home": "A survey platform matching Swiss voters to candidates and parties. The MVP already worked; we gave the decision the clarity it deserved.",
     "results": [
       {
-        "label": "Task completion on the survey",
-        "stat": "+40%"
+        "label": "Delivered",
+        "stat": "UI/UX redesign of the MVP"
       },
       {
-        "label": "Time to a candidate match",
-        "stat": "\u221235%"
+        "label": "Users",
+        "stat": "Swiss voters"
       },
       {
-        "label": "Drop-off before results",
-        "stat": "\u221222%"
+        "label": "Client",
+        "stat": "Switzerland"
       }
     ],
     "images": [
@@ -673,33 +553,16 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "Vimentis Survey helps Swiss voters find the candidates and parties that match their views. The client already had a working MVP."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "The functionality was there. What was missing was clarity and polish, so voters could move through the survey and trust the result."
       }
     ],
-    "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
-    },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "quote": null,
+    "approach": [],
     "featuredOnHome": false,
     "homeFeaturedOrder": null,
     "alsoDelivered": false,
@@ -738,12 +601,12 @@
         "stat": "+30%"
       },
       {
-        "label": "Bounce on listings",
-        "stat": "\u221222%"
+        "label": "Delivered",
+        "stat": "UI/UX design"
       },
       {
-        "label": "Time to send an inquiry",
-        "stat": "\u221240%"
+        "label": "Client",
+        "stat": "Australia"
       }
     ],
     "images": [
@@ -753,33 +616,16 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "Evoke Townhomes, an Australian real estate platform, needed an experience that turned browsing into enquiries."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "Navigation and UI had to lead buyers to the inquiry step instead of leaving them on the listings."
       }
     ],
-    "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
-    },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "quote": null,
+    "approach": [],
     "featuredOnHome": false,
     "homeFeaturedOrder": null,
     "alsoDelivered": false,
@@ -815,16 +661,16 @@
     "home": "Website and mobile application for EV charging in multifamily housing, designed with their brand designer.",
     "results": [
       {
-        "label": "Steps to start a charge",
-        "stat": "3"
+        "label": "Delivered",
+        "stat": "Website + mobile app UI/UX"
       },
       {
-        "label": "Task success on first try",
-        "stat": "92%"
+        "label": "Users",
+        "stat": "Multifamily residents"
       },
       {
-        "label": "Support tickets / 100 sessions",
-        "stat": "\u221234%"
+        "label": "Worked with",
+        "stat": "Their brand designer"
       }
     ],
     "images": [
@@ -835,33 +681,16 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "EVE Charge provides EV charging for residents of multifamily housing. They needed a website and a mobile app that make charging simple."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "The product had to match the brand EVE Charge already had, so we designed alongside their brand designer."
       }
     ],
-    "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
-    },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "quote": null,
+    "approach": [],
     "featuredOnHome": false,
     "homeFeaturedOrder": null,
     "alsoDelivered": false,
@@ -892,20 +721,20 @@
     "industry": "Architecture",
     "location": "Indonesia",
     "headline": "A studio site for Lloe",
-    "dek": "Company profile for an architecture studio. Role and year are from the 2025 profile; the long write-up is still to be filled.",
-    "home": "Company profile for an architecture studio \u2014 web development, 2023.",
+    "dek": "Company-profile website for Lloe Studio Architect, designed by Dassein and built by XERV on Next.js with a custom CMS.",
+    "home": "Company profile for an architecture studio, on Next.js with a custom CMS built by XERV.",
     "results": [
       {
-        "label": "Organic search traffic",
-        "stat": "+33%"
+        "label": "Delivered",
+        "stat": "Website + custom CMS"
       },
       {
-        "label": "Studio inquiries / quarter",
-        "stat": "8"
+        "label": "Design partner",
+        "stat": "Dassein"
       },
       {
-        "label": "Core Web Vitals pass",
-        "stat": "100%"
+        "label": "Stack",
+        "stat": "Next.js + XERV CMS"
       }
     ],
     "unsafe_pdf": true,
@@ -916,33 +745,20 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "Lloe Studio needed a company-profile website that presents the studio and its projects to prospective clients."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "Dassein owned the design. The studio needed to manage its own content, so the site needed a CMS shaped around their projects rather than a generic template."
       }
     ],
     "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
+      "lead": "We treat our website as our portfolio. Xerv was able to put in-depth experience that elaborates on our brand. They could understand what we want, along with how it'd affect the impression and how it lingers.",
+      "name": "Farhan",
+      "role": "CEO, Lloe Studio Architect"
     },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "approach": [],
     "featuredOnHome": false,
     "homeFeaturedOrder": null,
     "alsoDelivered": false,
@@ -951,12 +767,12 @@
     "worksFeaturedOrder": null,
     "solutions": [
       {
-        "title": "We made a studio site for Lloe",
-        "body": "XERV delivered the company-profile website for Lloe Studio Architect. Our role was web development, in 2023."
+        "title": "We made Dassein's design live",
+        "body": "XERV developed the company-profile website for Lloe Studio Architect, translating Dassein's design into a fast, responsive site on Next.js."
       },
       {
-        "title": "We made it a place their work can live",
-        "body": "Placeholder \u2014 stack, collaboration (if any), and what the studio needed the site to hold. Do not reuse the Mores paragraphs from the PDF."
+        "title": "We made a CMS for their projects",
+        "body": "We built a custom CMS so the studio can add and update projects and pages without touching code."
       }
     ]
   },
@@ -977,16 +793,16 @@
     "home": "Carol, a web-based testing platform for a leading psychological test publisher in Indonesia.",
     "results": [
       {
-        "label": "Time to assign a test",
-        "stat": "\u221260%"
+        "label": "Delivered",
+        "stat": "Carol, a web testing platform"
       },
       {
-        "label": "Client orgs onboarded",
-        "stat": "6"
+        "label": "Our role",
+        "stat": "Engineering manager + product"
       },
       {
-        "label": "Tools selectable in Carol",
-        "stat": "12"
+        "label": "Client",
+        "stat": "Indonesia"
       }
     ],
     "images": [
@@ -996,33 +812,16 @@
     ],
     "challenges": [
       {
-        "title": "The problem, in their words",
-        "body": "Placeholder \u2014 what was actually at stake before we started: the operational friction, the missed number, or the thing they could not ship internally."
+        "title": "The brief",
+        "body": "Faxtor is a psychological test publisher in Indonesia. Their clients needed an easier way to select and use the right measurement tools for their needs."
       },
       {
         "title": "What had to be true",
-        "body": "Placeholder \u2014 constraints on time, stack, brand, or the team we were dropping into. Replace with the real limits of the engagement."
-      },
-      {
-        "title": "What success looked like",
-        "body": "Placeholder \u2014 the outcome they would count, not the deliverable we billed. A launch, a conversion move, a system that could be handed over."
+        "body": "The tools had to stay valid, reliable and standardised, while the experience of choosing and using them got simpler."
       }
     ],
-    "quote": {
-      "lead": "Placeholder \u2014 a line from the client or the product owner about working with us.",
-      "name": "Client name",
-      "role": "Title, organisation"
-    },
-    "approach": [
-      {
-        "title": "How we framed the work",
-        "body": "Placeholder \u2014 the design or product decision that organised the rest of the engagement. Screens, information architecture, or the shape of the build."
-      },
-      {
-        "title": "How we worked with them",
-        "body": "Placeholder \u2014 cadence, who sat in the reviews, and how feedback turned into the next increment."
-      }
-    ],
+    "quote": null,
+    "approach": [],
     "featuredOnHome": false,
     "homeFeaturedOrder": null,
     "alsoDelivered": false,

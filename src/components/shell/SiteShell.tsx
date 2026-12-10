@@ -5,9 +5,10 @@ import { getNavbar } from "@/lib/data";
 type SiteShellProps = {
   children: React.ReactNode;
   workName?: string;
+  hiddenSections?: string[];
 };
 
-export function SiteShell({ children, workName }: SiteShellProps) {
+export function SiteShell({ children, workName, hiddenSections }: SiteShellProps) {
   const navbar = getNavbar();
 
   return (
@@ -21,7 +22,7 @@ export function SiteShell({ children, workName }: SiteShellProps) {
       </a>
 
       <div className="shell">
-        <Sidebar navbar={navbar} workName={workName} />
+        <Sidebar navbar={navbar} workName={workName} hiddenSections={hiddenSections} />
         <main className="main">{children}</main>
       </div>
     </>

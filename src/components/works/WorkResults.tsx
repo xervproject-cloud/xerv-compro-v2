@@ -20,7 +20,7 @@ export function WorkResults({ work }: WorkResultsProps) {
     >
       <header className="section-head">
         <p className="eyebrow">Results</p>
-        <h2 className="title">What we can stand behind.</h2>
+        <h2 className="title">What we delivered.</h2>
       </header>
       <ul className="cs-stats">
         {work.results.map((result) => (

@@ -55,7 +55,7 @@ const CTA_LABELS: Record<string, string> = {
 
 export function HomeServices() {
   const services = getServices().filter((service) => service.id !== "custom");
-  const email = "xerv.project@gmail.com";
+  const email = "business@xerv-project.id";
 
   return (
     <section
