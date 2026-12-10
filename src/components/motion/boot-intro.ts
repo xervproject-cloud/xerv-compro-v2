@@ -99,7 +99,6 @@ export function runBootIntro() {
 
   html.classList.add("is-booting");
 
-  const easeOutExpo = (t) => (t === 1 ? 1 : 1 - 2 ** (-10 * t));
   const easeInOutCubic = (t) =>
     t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
   const lerp = (a, b, t) => a + (b - a) * t;

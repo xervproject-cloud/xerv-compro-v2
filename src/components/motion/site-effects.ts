@@ -954,7 +954,7 @@ function readBox(el) {
 function writeBridge(src, box) {
   try {
     sessionStorage.setItem(BRIDGE_KEY, JSON.stringify({ src, box, pos: BRIDGE_POS }));
-  } catch (err) {
+  } catch {
     /* navigation still proceeds from the caller */
   }
 }
@@ -1106,7 +1106,7 @@ function openProject(href, still, event, srcOverride) {
   if (window.matchMedia('(max-width: 767px)').matches) {
     try {
       sessionStorage.removeItem(BRIDGE_KEY);
-    } catch (err) {}
+    } catch {}
     const leftover = document.getElementById('bridge-layer');
     if (leftover) leftover.remove();
     document.documentElement.classList.remove(
@@ -1132,7 +1132,7 @@ function openProject(href, still, event, srcOverride) {
   try {
     payload = JSON.parse(sessionStorage.getItem(BRIDGE_KEY) || '{}');
     sessionStorage.removeItem(BRIDGE_KEY);
-  } catch (err) {
+  } catch {
     sessionStorage.removeItem(BRIDGE_KEY);
   }
 
@@ -1574,7 +1574,7 @@ for (const row of restRows) {
     leaving = true;
     try {
       sessionStorage.setItem('xerv-nav', '1');
-    } catch (err) {
+    } catch {
       go(href);
       return;
     }
@@ -1802,13 +1802,13 @@ for (const row of restRows) {
     dead = true;
     if (typeof rafId !== 'undefined') cancelAnimationFrame(rafId);
     if (lenis) {
-      try { lenis.destroy(); } catch (_) {}
+      try { lenis.destroy(); } catch {}
     }
   });
 
   return () => {
     for (const dispose of disposers) {
-      try { dispose(); } catch (_) {}
+      try { dispose(); } catch {}
     }
   };
 }

@@ -77,5 +77,5 @@
         html.appendChild(layer);
       }
     }
-  } catch (e) {}
+  } catch {}
 })();
