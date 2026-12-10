@@ -20,7 +20,6 @@ export function Sidebar({ navbar, workName, hiddenSections = [] }: SidebarProps)
   const isHome = pathname === "/";
   const isWorksIndex = pathname === "/works";
   const isWorkDetail = pathname.startsWith("/works/") && pathname !== "/works";
-  const isAbout = pathname === "/about";
 
   if (pathname !== menuPathname) {
     setMenuPathname(pathname);
@@ -211,11 +210,11 @@ export function Sidebar({ navbar, workName, hiddenSections = [] }: SidebarProps)
             }
 
             return (
-              <li key={item.id} className={`nav-item${isAbout ? " is-current" : ""}`}>
+              <li key={item.id} className={`nav-item${pathname === item.href ? " is-current" : ""}`}>
                 <Link
                   className="nav-link"
                   href={item.href}
-                  aria-current={isAbout ? "page" : undefined}
+                  aria-current={pathname === item.href ? "page" : undefined}
                 >
                   <span>{item.label}</span>
                   <span className="nav-dot" aria-hidden="true" />

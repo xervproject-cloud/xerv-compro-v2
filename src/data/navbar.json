@@ -6,6 +6,11 @@
       "href": "/"
     },
     {
+      "id": "app-care",
+      "label": "App Care",
+      "href": "/app-care"
+    },
+    {
       "id": "works",
       "label": "Works",
       "href": "/works"
