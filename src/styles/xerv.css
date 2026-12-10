@@ -1294,28 +1294,28 @@ html.is-nav-enter:not(.is-nav-in) .nav-item.is-current .subnav {
 html.is-nav-exit .nav-crumb-sep,
 html.is-nav-exit .nav-crumb-leaf {
   opacity: 0;
-  transition: opacity 0.28s var(--nav-ease);
+  transition: opacity 0.24s var(--nav-ease-out);
 }
 
 html.is-nav-exit .main {
   opacity: 0;
-  transform: translate3d(0, 8px, 0);
+  transform: translate3d(0, 6px, 0);
   transition:
-    opacity 0.36s var(--nav-ease),
-    transform 0.36s var(--nav-ease);
+    opacity 0.3s var(--nav-ease-out),
+    transform 0.3s var(--nav-ease-out);
 }
 
 html.is-nav-enter .main {
   opacity: 0;
-  transform: translate3d(0, 8px, 0);
+  transform: translate3d(0, 10px, 0);
 }
 
 html.is-nav-enter.is-nav-in .main {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.4s var(--nav-ease-out),
-    transform 0.4s var(--nav-ease-out);
+    opacity 0.38s var(--nav-ease-out),
+    transform 0.38s var(--nav-ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

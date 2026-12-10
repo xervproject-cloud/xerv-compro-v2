@@ -1437,7 +1437,6 @@ for (const row of restRows) {
 
   const OPEN_MT = '0.4rem';
   const OPEN_MB = '1.1rem';
-  const EASE_IN = 'cubic-bezier(0.4, 0, 0.2, 1)';
   const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
   function currentSubnav() {
@@ -1494,7 +1493,7 @@ for (const row of restRows) {
       el,
       { height: '0px', marginTop: '0px', marginBottom: '0px', opacity: 0 },
       { height, marginTop: OPEN_MT, marginBottom: OPEN_MB, opacity: 1 },
-      420,
+      360,
       EASE_OUT
     ).then(() => {
       el.style.height = '';
@@ -1517,8 +1516,8 @@ for (const row of restRows) {
         opacity: 1,
       },
       { height: '0px', marginTop: '0px', marginBottom: '0px', opacity: 0 },
-      380,
-      EASE_IN
+      300,
+      EASE_OUT
     );
   }
 
@@ -1537,14 +1536,18 @@ for (const row of restRows) {
       html.classList.remove('is-nav-enter');
     } else {
       const open = currentSubnav();
+      // Double rAF so the opacity:0 enter state paints before is-nav-in,
+      // otherwise the browser skips the fade and the page pops in.
       requestAnimationFrame(() => {
-        html.classList.add('is-nav-in');
-        const done = open ? expandSubnav(open) : Promise.resolve();
-        const finish = () => {
-          html.classList.remove('is-nav-enter', 'is-nav-in');
-        };
-        done.then(finish);
-        window.setTimeout(finish, 560);
+        requestAnimationFrame(() => {
+          html.classList.add('is-nav-in');
+          const done = open ? expandSubnav(open) : Promise.resolve();
+          const finish = () => {
+            html.classList.remove('is-nav-enter', 'is-nav-in');
+          };
+          done.then(finish);
+          window.setTimeout(finish, 520);
+        });
       });
     }
   }
@@ -1584,6 +1587,12 @@ for (const row of restRows) {
     html.classList.add('is-nav-exit');
     pauseShaders();
 
+    // Keep the exit fade on screen for its full CSS duration — without this,
+    // About/Works → Home navigates as soon as the pip hop ends (~280ms) and
+    // cuts the main column mid-fade.
+    const EXIT_MS = 300;
+    const holdExit = new Promise((resolve) => window.setTimeout(resolve, EXIT_MS));
+
     const fromDot = document.querySelector(
       '.nav-item.is-current > .nav-link .nav-dot, .nav-item.is-current > .nav-crumb .nav-dot'
     );
@@ -1594,8 +1603,8 @@ for (const row of restRows) {
         ? flyNavPip(fromDot, toDot, subnav, collapsing)
         : Promise.resolve();
 
-    const cap = window.setTimeout(() => go(href), 520);
-    Promise.all([collapsing, fly]).then(() => {
+    const cap = window.setTimeout(() => go(href), 640);
+    Promise.all([collapsing, fly, holdExit]).then(() => {
       window.clearTimeout(cap);
       go(href);
     });
