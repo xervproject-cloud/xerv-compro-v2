@@ -40,28 +40,27 @@ export function HomeIntro() {
           <div className="dock-foil" aria-hidden="true" />
           <a
             className="dock-status"
-            href="mailto:business@xerv-project.id"
-            aria-label="Q4 — two seats open, email to start"
+            href="/app-care"
+            aria-label="Now booking App Health Audits — see App Care"
           >
             <span className="pulse" aria-hidden="true" />
-            <span className="dock-q">Q4</span>
-            <span className="dock-status-copy">Two seats open</span>
+            <span className="dock-status-copy">Now booking App Health Audits</span>
           </a>
           <p className="dock-line">
-            Custom software for web, mobile, and the problems that will not fit a template.
+            Custom web and mobile software, and the team that keeps it live after launch.
           </p>
           <dl className="dock-facts">
             <div>
-              <dt>Opened</dt>
+              <dt>Since</dt>
               <dd>2023</dd>
             </div>
             <div>
-              <dt>Studio</dt>
-              <dd>Five principals</dd>
+              <dt>Clients in</dt>
+              <dd>4 countries</dd>
             </div>
             <div>
-              <dt>Now</dt>
-              <dd>Two seats</dd>
+              <dt>Built for</dt>
+              <dd>Android, iOS, Web</dd>
             </div>
           </dl>
         </div>
