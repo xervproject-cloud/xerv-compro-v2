@@ -63,8 +63,8 @@ const PRICING = [
 
 const PROOF = [
   {
-    name: "Our own products",
-    copy: "We build and run our own products in production, Bear Budget and RallyRank, so we deal with the same platform changes our clients do.",
+    name: "Our own product",
+    copy: "We build and run our own product in production, RallyRank, so we deal with the same platform changes our clients do.",
   },
   {
     name: "Flagship Short",
