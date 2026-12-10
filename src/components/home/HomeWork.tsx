@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowIcon } from "@/components/shell/ArrowIcon";
 import {
   getAlsoDelivered,
@@ -109,7 +110,7 @@ export function HomeWork() {
             </li>
           ) : null}
           <li>
-            <a
+            <Link
               className="rest-row is-more"
               href="/works"
               data-reel-label="The full index"
@@ -117,7 +118,7 @@ export function HomeWork() {
             >
               <span className="rest-name">See more</span>
               <span className="rest-year">The full index</span>
-            </a>
+            </Link>
           </li>
         </ul>
       </div>

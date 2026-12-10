@@ -28,6 +28,8 @@ export function WorkSolutions({ work }: WorkSolutionsProps) {
         <div className="cs-gallery">
           {work.images.slice(1).map((src) => (
             <figure key={src} className="cs-gallery-fig">
+              {/* Raw <img> preserves natural aspect ratios across heterogeneous case-study stills */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt="" />
             </figure>
           ))}

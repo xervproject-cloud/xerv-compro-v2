@@ -27,6 +27,8 @@ export function WorkOverview({ work }: WorkOverviewProps) {
         ))}
       </ul>
       <figure className="cs-hero-shot">
+        {/* Raw <img> preserves the exact asset URL matched by the page-bridge transition */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="cs-hero-img" src={work.images[0]} alt="" data-bridge-target />
       </figure>
     </section>

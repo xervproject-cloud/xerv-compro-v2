@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export function HomeApproach() {
   return (
     <section
@@ -13,14 +15,14 @@ export function HomeApproach() {
       <div className="approach-board">
         <article className="approach-col">
           <figure className="approach-fig">
-            <img src="/assets/approach-custom.webp" alt="" width={849} height={594} />
+            <Image src="/assets/approach-custom.webp" alt="" width={849} height={594} />
           </figure>
           <h3>Custom Software Development</h3>
           <p>Tailored solutions for web, mobile and enterprise systems.</p>
         </article>
         <article className="approach-col">
           <figure className="approach-fig">
-            <img src="/assets/approach-engagement.webp" alt="" width={938} height={401} />
+            <Image src="/assets/approach-engagement.webp" alt="" width={938} height={401} />
           </figure>
           <h3>Flexible Engagement Models</h3>
           <p>
@@ -29,7 +31,7 @@ export function HomeApproach() {
         </article>
         <article className="approach-col">
           <figure className="approach-fig">
-            <img src="/assets/approach-e2e.webp" alt="" width={1026} height={636} />
+            <Image src="/assets/approach-e2e.webp" alt="" width={1026} height={636} />
           </figure>
           <h3>End-to-End Solutions</h3>
           <p>From concept to deployment and beyond, we ensure seamless project execution.</p>
