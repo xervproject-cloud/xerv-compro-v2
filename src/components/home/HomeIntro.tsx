@@ -31,7 +31,7 @@ export function HomeIntro() {
           in a clear, understandable and effective approach.
         </p>
       </div>
-      <a className="intro-start" href="#contact">
+      <a className="intro-start" href="mailto:business@xerv-project.id?subject=New%20project">
         Start a project
         <ArrowIcon />
       </a>

@@ -16,7 +16,7 @@ export function SiteShell({ children, workName, hiddenSections }: SiteShellProps
       <div className="backdrop" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
 
-      <a className="start-btn" href="#contact">
+      <a className="start-btn" href="mailto:business@xerv-project.id?subject=New%20project">
         Start a project
         <ArrowIcon />
       </a>

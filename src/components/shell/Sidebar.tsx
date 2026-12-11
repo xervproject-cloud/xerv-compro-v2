@@ -114,7 +114,7 @@ export function Sidebar({ navbar, workName, hiddenSections = [] }: SidebarProps)
             if (item.variant === "start") {
               return (
                 <li key={item.id} className="nav-item nav-item-start">
-                  <a className="nav-link nav-link-start" href="#contact">
+                  <a className="nav-link nav-link-start" href={item.href}>
                     <span>{item.label}</span>
                     <ArrowIcon />
                   </a>

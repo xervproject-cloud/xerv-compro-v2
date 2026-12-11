@@ -23,7 +23,7 @@
     {
       "id": "start",
       "label": "Start a project",
-      "href": "#contact",
+      "href": "mailto:business@xerv-project.id?subject=New%20project",
       "variant": "start"
     }
   ],
