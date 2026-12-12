@@ -68,6 +68,63 @@ export function HomeWork() {
       </div>
 
       <div
+        className="work-carousel"
+        style={{ ["--slides" as string]: featured.length }}
+        data-tone-box
+        data-tone-start="#0A0718"
+        data-tone-end="#0A0718"
+      >
+        <div className="work-carousel-sticky">
+          <div className="work-carousel-head">
+            <p className="eyebrow">Selected work</p>
+            <span className="work-carousel-count" aria-live="polite">
+              01 / {String(featured.length).padStart(2, "0")}
+            </span>
+          </div>
+          <div className="work-carousel-viewport">
+            <div className="work-carousel-track" role="region" aria-label="Selected work">
+              {featured.map((work, index) => {
+                const href = workHref(work.slug);
+                const locationLabel =
+                  work.slug === "mores" ? "with Dassein" : work.location || work.industry;
+                return (
+                  <article key={work.slug} className="work-card">
+                    <span className="work-card-bg" aria-hidden="true">
+                      {work.images.map((src, frameIndex) => (
+                        <span
+                          key={src}
+                          className={
+                            frameIndex === 0 ? "work-card-frame is-active" : "work-card-frame"
+                          }
+                          style={{ backgroundImage: `url(${src})` }}
+                        />
+                      ))}
+                    </span>
+                    <span className="work-card-scrim" aria-hidden="true" />
+                    <div className="work-card-copy">
+                      <p className="work-card-meta">
+                        <span>{String(index + 1).padStart(2, "0")}</span> — {work.role} — {work.year}
+                        {locationLabel ? ` — ${locationLabel}` : ""}
+                      </p>
+                      <h3 className="work-card-name">{work.short}</h3>
+                      <p className="work-card-desc">{work.home}</p>
+                      <Link className="work-card-go" href={href}>
+                        See the project
+                        <ArrowIcon />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+          <span className="work-carousel-rule" aria-hidden="true">
+            <i />
+          </span>
+        </div>
+      </div>
+
+      <div
         className="work-rest"
         data-tone-box
         data-tone-start="#0A0718"
