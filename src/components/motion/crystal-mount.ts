@@ -35,7 +35,7 @@ const CONFIG = {
   floatSpeed: 0.62,
   maxBufferHero: 1680,
   maxBuffer: 1024,
-  maxBufferCompact: 720,
+  maxBufferCompact: 960,
   frameMs: 1000 / 30,
   scrollIdleMs: 120,
 };
@@ -51,12 +51,15 @@ function saveDataOn() {
   return Boolean(navigator.connection && navigator.connection.saveData);
 }
 
-function pixelCap(isHero) {
+function pixelCap() {
   const dpr = window.devicePixelRatio || 1;
-  if (reduce.matches || saveDataOn() || coarse.matches || compact.matches) {
+  if (reduce.matches || saveDataOn()) {
     return Math.min(dpr, 1);
   }
-  return Math.min(dpr, isHero ? 1.25 : 1.5);
+  if (coarse.matches || compact.matches) {
+    return Math.min(dpr, 1.25);
+  }
+  return Math.min(dpr, 1.5);
 }
 
 function maxBufferEdge(isHero) {
@@ -136,15 +139,17 @@ export async function mountCrystal(host) {
   const THREE = await import('three');
   const { SVGLoader } = await import('three/examples/jsm/loaders/SVGLoader.js');
   const isHero = host.classList.contains('is-hero');
+  const lowPower = compact.matches || coarse.matches || saveDataOn();
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(CONFIG.fov, 1, 0.1, 100);
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
     alpha: true,
-    powerPreference: 'high-performance',
+    powerPreference: lowPower ? 'default' : 'high-performance',
   });
-  renderer.setPixelRatio(pixelCap(isHero));
+  renderer.setPixelRatio(pixelCap());
+  renderer.transmissionResolutionScale = lowPower ? 0.75 : 1;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -156,7 +161,7 @@ export async function mountCrystal(host) {
     type: THREE.UnsignedByteType,
     minFilter: THREE.LinearFilter,
     magFilter: THREE.LinearFilter,
-    samples: Math.min(2, renderer.capabilities.maxSamples || 0),
+    samples: Math.min(lowPower ? 2 : 4, renderer.capabilities.maxSamples || 0),
   });
   const blitCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const blitMaterial = new THREE.ShaderMaterial({
@@ -301,7 +306,7 @@ export async function mountCrystal(host) {
     transparent: true,
     opacity: 1,
     ior: CONFIG.ior,
-    dispersion: CONFIG.dispersion,
+    dispersion: lowPower ? 0 : CONFIG.dispersion,
     thickness: CONFIG.thickness,
     attenuationColor: backdrop.clone().lerp(new THREE.Color(0xffffff), 0.55),
     attenuationDistance: 14,
@@ -366,7 +371,10 @@ export async function mountCrystal(host) {
   let lastFrameAt = 0;
 
   function shouldRun() {
-    return onScreen && !scrolling && !document.hidden && !reduce.matches;
+    const booting =
+      document.documentElement.classList.contains('is-booting') &&
+      !document.documentElement.classList.contains('is-hero');
+    return onScreen && !scrolling && !booting && !document.hidden && !reduce.matches;
   }
 
   function markRaf(on) {
@@ -462,6 +470,8 @@ export async function mountCrystal(host) {
   vis.observe(host);
 
   document.addEventListener('visibilitychange', syncLoop);
+  document.addEventListener('xerv:arriving', syncLoop);
+  document.addEventListener('xerv:booted', syncLoop);
   window.addEventListener('scroll', onScrollActivity, { passive: true });
   window.addEventListener('wheel', onScrollActivity, { passive: true });
   window.addEventListener('touchmove', onScrollActivity, { passive: true });
@@ -475,6 +485,8 @@ export async function mountCrystal(host) {
     ro.disconnect();
     vis.disconnect();
     document.removeEventListener('visibilitychange', syncLoop);
+    document.removeEventListener('xerv:arriving', syncLoop);
+    document.removeEventListener('xerv:booted', syncLoop);
     window.removeEventListener('scroll', onScrollActivity);
     window.removeEventListener('wheel', onScrollActivity);
     window.removeEventListener('touchmove', onScrollActivity);

@@ -132,131 +132,72 @@ ol {
   background-image: var(--ramp, none);
 }
 
-/* Typed custom props so the radial `at` points can interpolate.
-   background-position is a no-op when the gradient already fills
-   the box and the hotspot is baked into `at` — move the hotspots,
-   never the box. */
-@property --wash-x {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 0%;
-}
-@property --wash-y {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 132%;
-}
-@property --wash-x2 {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 12%;
-}
-@property --wash-y2 {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 138%;
-}
-@property --wash-sx {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 180%;
-}
-@property --wash-sy {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 160%;
-}
-
 /* Enquiries close: XERV blobs on the full field, origin at the
-   sidebar floor (x=0). Centres sit below the fold so the visible
-   part is the upper half of a huge soft ellipse — no oval rim,
-   no linear mask horizon. Same-hue fades, never `transparent` black. */
+   sidebar floor (x=0). Oversized box animated via transform so the
+   aurora runs purely on the GPU compositor without per-frame gradient
+   repaints or a 40px Gaussian blur pass. */
 .backdrop::after {
   content: '';
   position: absolute;
-  inset: 0;
-  --wash-x: 0%;
-  --wash-y: 132%;
-  --wash-x2: 12%;
-  --wash-y2: 138%;
-  --wash-sx: 180%;
-  --wash-sy: 160%;
+  inset: -18%;
   opacity: var(--contact-wash, 0);
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse var(--wash-sx) var(--wash-sy) at var(--wash-x) var(--wash-y),
+      ellipse 160% 145% at 14% 114%,
       rgb(91 47 244 / 0.55) 0%,
-      rgb(91 47 244 / 0.28) 18%,
-      rgb(91 47 244 / 0.12) 38%,
-      rgb(91 47 244 / 0.05) 58%,
-      rgb(91 47 244 / 0) 82%
+      rgb(91 47 244 / 0.28) 20%,
+      rgb(91 47 244 / 0.12) 40%,
+      rgb(91 47 244 / 0.04) 60%,
+      rgb(91 47 244 / 0) 84%
     ),
     radial-gradient(
-      ellipse 120% 100% at var(--wash-x2) var(--wash-y2),
+      ellipse 115% 96% at 24% 118%,
       rgb(169 5 214 / 0.26) 0%,
-      rgb(169 5 214 / 0.1) 32%,
-      rgb(169 5 214 / 0.03) 55%,
-      rgb(169 5 214 / 0) 78%
+      rgb(169 5 214 / 0.1) 34%,
+      rgb(169 5 214 / 0.03) 56%,
+      rgb(169 5 214 / 0) 80%
     ),
     radial-gradient(
-      ellipse 80% 70% at 0% 128%,
+      ellipse 80% 70% at 12% 110%,
       rgb(26 18 56 / 0.45) 0%,
-      rgb(26 18 56 / 0) 72%
+      rgb(26 18 56 / 0) 74%
     );
   background-repeat: no-repeat;
   mix-blend-mode: screen;
-  -webkit-mask-image: none;
-  mask-image: none;
-  filter: blur(40px);
+  transform: translate3d(0, 0, 0);
   will-change: opacity;
 }
 
 html.is-contact-wash .backdrop::after {
-  will-change: opacity, --wash-x, --wash-y, --wash-x2, --wash-y2, --wash-sx, --wash-sy;
+  will-change: transform, opacity;
   animation: contact-aurora 24s ease-in-out infinite alternate;
 }
 
 @keyframes contact-aurora {
-  /* Violet stays left-origin (sidebar) and drifts into the first
-     third; magenta a little further right/up. 4% travel reads static. */
   0% {
-    --wash-x: 0%;
-    --wash-y: 132%;
-    --wash-x2: 12%;
-    --wash-y2: 138%;
-    --wash-sx: 180%;
-    --wash-sy: 160%;
+    transform: translate3d(0, 0, 0) scale(1);
   }
   100% {
-    --wash-x: 24%;
-    --wash-y: 118%;
-    --wash-x2: 36%;
-    --wash-y2: 124%;
-    --wash-sx: 198%;
-    --wash-sy: 172%;
+    transform: translate3d(12%, -7%, 0) scale(1.08, 1.06);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html.is-contact-wash .backdrop::after {
     animation: none;
-    --wash-x: 0%;
-    --wash-y: 132%;
-    --wash-x2: 12%;
-    --wash-y2: 138%;
-    --wash-sx: 180%;
-    --wash-sy: 160%;
+    transform: none;
   }
 }
 
 .grain {
   position: fixed;
-  inset: -50%;
+  inset: 0;
   z-index: 90;
   pointer-events: none;
+  contain: strict;
   opacity: var(--grain-op);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ============================================================
@@ -527,7 +468,7 @@ html.is-revealed .boot {
 }
 
 html.is-booting .boot-x:not(.is-live) {
-  animation: boot-x-spin 1.44s cubic-bezier(0.65, 0, 0.35, 1) 2 both;
+  animation: boot-x-spin 1.44s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
 }
 
 @keyframes boot-x-spin {
@@ -1420,7 +1361,7 @@ html.is-nav-enter.is-nav-in .main {
 .w {
   display: inline-block;
   opacity: 0;
-  filter: blur(10px);
+  filter: blur(6px);
   transform: translateY(0.34em);
   transition: opacity 0.5s var(--ease), filter 0.6s var(--ease), transform 0.6s var(--ease);
   transition-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--step, 22ms));
@@ -1432,7 +1373,7 @@ html.is-nav-enter.is-nav-in .main {
 
 .reveal .w {
   opacity: 1;
-  filter: blur(0);
+  filter: none;
   transform: none;
 }
 
@@ -2369,7 +2310,7 @@ html.is-nav-enter.is-nav-in .main {
   background-position: center 28%;
   background-size: cover;
   opacity: 0;
-  filter: blur(9px) saturate(0.82) brightness(0.9);
+  filter: blur(6px);
   /* Position is scroll-driven and written to the element every frame,
      so it must not be transitioned — a transition here would put a
      spring between the wheel and the picture. Only the handover runs
@@ -2393,7 +2334,7 @@ html.is-nav-enter.is-nav-in .main {
 
 .stage-shot.is-live {
   opacity: 1;
-  filter: blur(0px) saturate(0.85) brightness(0.94);
+  filter: none;
 }
 
 .stage-scrim {
@@ -2469,7 +2410,7 @@ html.is-nav-enter.is-nav-in .main {
 .slide-copy,
 .slide-go {
   opacity: 0;
-  filter: blur(9px);
+  filter: blur(6px);
   transform: translateY(16px);
   transition: opacity 0.85s var(--ease), filter 0.85s var(--ease), transform 0.85s var(--ease);
 }
@@ -2478,7 +2419,7 @@ html.is-nav-enter.is-nav-in .main {
 .slide.is-live .slide-copy,
 .slide.is-live .slide-go {
   opacity: 1;
-  filter: blur(0px);
+  filter: none;
   transform: none;
 }
 
@@ -2499,7 +2440,7 @@ html.is-nav-enter.is-nav-in .main {
 .slide.is-out .slide-copy,
 .slide.is-out .slide-go {
   opacity: 0;
-  filter: blur(9px);
+  filter: blur(6px);
   transform: translateY(-16px);
   transition-duration: 0.5s;
   transition-delay: 0s;
@@ -2538,7 +2479,7 @@ html.is-nav-enter.is-nav-in .main {
 .c {
   display: inline-block;
   opacity: 0;
-  filter: blur(16px);
+  filter: blur(8px);
   transform: translateY(0.5em);
   transition: opacity 0.85s var(--ease), filter 0.95s var(--ease), transform 0.95s var(--ease);
   transition-delay: calc(var(--ci, 0) * 26ms);
@@ -2546,16 +2487,48 @@ html.is-nav-enter.is-nav-in .main {
 
 .slide.is-live .c {
   opacity: 1;
-  filter: blur(0px);
+  filter: none;
   transform: none;
 }
 
 .slide.is-out .c {
   opacity: 0;
-  filter: blur(16px);
+  filter: blur(8px);
   transform: translateY(-0.55em);
   transition-duration: 0.55s;
   transition-delay: calc(var(--ci, 0) * 15ms);
+}
+
+/* Mobile & touch devices: keep the same staggered opacity/transform motion
+   without per-element Gaussian blur passes that stall mobile GPUs. */
+@media (max-width: 768px), (pointer: coarse) {
+  .display,
+  .w,
+  .c,
+  .stage-shot,
+  .slide-meta,
+  .slide-copy,
+  .slide-go,
+  .slide.is-out .c,
+  .slide.is-out .slide-meta,
+  .slide.is-out .slide-copy,
+  .slide.is-out .slide-go {
+    filter: none;
+  }
+
+  .w,
+  .c,
+  .stage-shot,
+  .slide-meta,
+  .slide-copy,
+  .slide-go {
+    transition-property: opacity, transform;
+  }
+
+  .dock-card {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 }
 
 .slide-copy {
