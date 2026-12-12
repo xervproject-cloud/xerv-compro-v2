@@ -260,21 +260,32 @@ function measureZones() {
   });
 }
 
+const backdropEl = document.querySelector('.backdrop');
+const grainEl = document.querySelector('.grain');
 const contactEl = document.getElementById('contact');
+let contactTop = 0;
+let hasContact = Boolean(contactEl);
 
-function paintContactWash() {
-  if (!contactEl) {
-    put(root, '--contact-wash', '0');
+function measureContact() {
+  hasContact = Boolean(contactEl);
+  if (!contactEl) return;
+  contactTop = contactEl.getBoundingClientRect().top + window.scrollY;
+}
+
+function paintContactWash(y) {
+  const washTarget = backdropEl || root;
+  if (!hasContact) {
+    put(washTarget, '--contact-wash', '0');
     if (root.classList.contains('is-contact-wash')) root.classList.remove('is-contact-wash');
     return;
   }
 
   const vh = window.innerHeight;
-  const top = contactEl.getBoundingClientRect().top;
+  const top = contactTop - y;
   const start = vh * 0.9;
   const end = Math.max(72, vh * 0.2);
   const t = clamp01((start - top) / (start - end));
-  put(root, '--contact-wash', t.toFixed(3));
+  put(washTarget, '--contact-wash', t.toFixed(3));
 
   const on = t > 0.03;
   if (root.classList.contains('is-contact-wash') !== on) {
@@ -282,8 +293,8 @@ function paintContactWash() {
   }
 }
 
-function paintTone() {
-  const top = window.scrollY;
+function paintTone(y = window.scrollY) {
+  const top = y;
   const vh = window.innerHeight;
 
   /* The ramp is piecewise linear, so the window's edges plus every
@@ -300,11 +311,9 @@ function paintTone() {
   parts.push(`${css(toneAt(bottom))} 100%`);
   const centre = toneAt(top + vh * 0.5);
 
-  /* Published as a variable so anything that must be opaque can paint
-     the identical ramp instead of approximating it with one flat
-     colour and seaming against it. Held steady through a section, it
-     writes nothing at all. */
-  put(root, '--ramp', `linear-gradient(180deg, ${parts.join(', ')})`);
+  /* Write directly to .backdrop/.grain where possible so scrolling does not
+     trigger full-document style recalculation from :root on every frame. */
+  put(backdropEl || root, '--ramp', `linear-gradient(180deg, ${parts.join(', ')})`);
 
   /* Text colour follows the backdrop's luminance. The crossover
      band is narrow and every ramp is shaped so it lands in the
@@ -322,9 +331,9 @@ function paintTone() {
   put(root, '--fg', css(ink));
   put(root, '--muted', `rgb(${ink[0]} ${ink[1]} ${ink[2]} / 0.64)`);
   put(root, '--faint', `rgb(${ink[0]} ${ink[1]} ${ink[2]} / 0.42)`);
-  put(root, '--grain-op', (0.035 + t * 0.02).toFixed(3));
+  put(grainEl || root, '--grain-op', (0.035 + t * 0.02).toFixed(3));
 
-  paintContactWash();
+  paintContactWash(top);
 
   for (const zone of zones) {
     const local = inkFlip(luminance(toneAt(top + vh * zone.at))) * (1 - veil);
@@ -420,6 +429,7 @@ const slideListeners = new Set();
 
 let stageTop = 0;
 let stageRun = 1;
+let stageTrackHeight = 0;
 let active = -1;
 
 function splitChars(node) {
@@ -549,7 +559,8 @@ function measureStage() {
   if (!track || !stageCopy) return;
 
   stageTop = track.getBoundingClientRect().top + window.scrollY;
-  stageRun = Math.max(1, track.offsetHeight - window.innerHeight);
+  stageTrackHeight = track.offsetHeight;
+  stageRun = Math.max(1, stageTrackHeight - window.innerHeight);
 
   /* The slides overlap, so the container has to reserve room for the
      tallest one or the section would collapse around the shortest. */
@@ -570,7 +581,7 @@ function paintParallax(y) {
   if (heroDisplay) {
     const gone = clamp01(y / (vh * 0.8));
     put(heroDisplay, '--py', `${(-gone * 72).toFixed(1)}px`);
-    put(heroDisplay, '--sb', `${(gone * 14).toFixed(2)}px`);
+    if (finePointer.matches) put(heroDisplay, '--sb', `${(gone * 8).toFixed(2)}px`);
     put(heroDisplay, '--so', (1 - gone).toFixed(3));
     if (heroBody) put(heroBody, '--py', `${(-gone * 34).toFixed(1)}px`);
   }
@@ -687,6 +698,7 @@ if (lenis) {
        extra drop puts the first project fully in the window. */
     const extra = id === 'work' ? Math.round(window.innerHeight * 0.12) : 0;
     lenis.scrollTo(target, { offset: extra });
+    kickLoop();
     window.history.replaceState(null, '', link.hash);
   });
 }
@@ -709,16 +721,30 @@ let lastSmooth = -1;
 
 function remeasure() {
   measureStops();
+  measureContact();
   measureZones();
   measureParallax();
   measureSpy();
 }
 
-on(compactTone, 'change', remeasure);
+on(compactTone, 'change', () => {
+  remeasure();
+  lastY = -1;
+  kickLoop();
+});
 
 let rafId = 0;
 let dead = false;
+let idleTicks = 0;
+
+function kickLoop() {
+  if (dead) return;
+  idleTicks = 0;
+  if (!rafId) rafId = requestAnimationFrame(tick);
+}
+
 function tick(time) {
+  rafId = 0;
   if (dead) return;
   /* Before anything reads the position, so every paint in this frame
      sees where the page actually is now. */
@@ -733,34 +759,58 @@ function tick(time) {
     smoothY = y;
   }
 
+  let busy = false;
+
   if (y !== lastY) {
     lastY = y;
-    paintTone();
+    paintTone(y);
     paintSpy(y);
-  } else {
-    paintContactWash();
+    busy = true;
   }
 
   if (smoothY !== lastSmooth) {
     lastSmooth = smoothY;
     paintParallax(smoothY);
+    busy = true;
   }
 
-  for (const task of frameTasks) task();
+  for (const task of frameTasks) {
+    if (task()) busy = true;
+  }
 
-  rafId = requestAnimationFrame(tick);
+  const lenisBusy =
+    Boolean(lenis) &&
+    !lenis.isStopped &&
+    (Boolean(lenis.isScrolling) ||
+      Math.abs(lenis.targetScroll - lenis.animatedScroll) > 0.1 ||
+      Math.abs(lenis.velocity) > 0.01);
+
+  if (busy || lenisBusy || Math.abs(y - smoothY) >= 0.08) {
+    idleTicks = 0;
+    rafId = requestAnimationFrame(tick);
+  } else if (idleTicks < 2) {
+    idleTicks += 1;
+    rafId = requestAnimationFrame(tick);
+  }
 }
+
+on(window, 'scroll', kickLoop, { passive: true });
+on(window, 'wheel', kickLoop, { passive: true });
+on(window, 'touchstart', kickLoop, { passive: true });
+on(window, 'touchmove', kickLoop, { passive: true });
+on(window, 'keydown', kickLoop, { passive: true });
 
 on(window, 'resize', () => {
   remeasure();
   lastY = -1;
+  kickLoop();
 });
 
 remeasure();
-paintTone();
+paintTone(window.scrollY);
 paintSpy(window.scrollY);
 paintParallax(smoothY);
-requestAnimationFrame(tick);
+kickLoop();
 
 if (lenis && document.documentElement.classList.contains('is-booting')) {
   lenis.stop();
@@ -769,6 +819,8 @@ if (lenis && document.documentElement.classList.contains('is-booting')) {
     () => {
       lenis.start();
       remeasure();
+      lastY = -1;
+      kickLoop();
     },
     { once: true }
   );
@@ -778,12 +830,14 @@ if (lenis && document.documentElement.classList.contains('is-booting')) {
 on(window, 'load', () => {
   remeasure();
   lastY = -1;
+  kickLoop();
 });
 
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => {
     remeasure();
     lastY = -1;
+    kickLoop();
   });
 }
 
@@ -900,6 +954,9 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
     el.classList.add('reveal');
   }
 }
+
+document.documentElement.dataset.effectsReady = '1';
+document.dispatchEvent(new Event('xerv:effects-ready'));
 
 /* ============================================================
    6 · PROJECT BRIDGE
@@ -1300,17 +1357,20 @@ if (finePointer.matches && !reduceMotion.matches && restRows.length) {
       y = toY = event.clientY;
       mount(resolve());
       targetShown = 1;
+      kickLoop();
     });
 
     on(target, 'pointermove', (event) => {
       toX = event.clientX;
       toY = event.clientY;
+      kickLoop();
     });
 
     on(target, 'pointerleave', () => {
       if (held !== target) return;
       held = null;
       targetShown = 0;
+      kickLoop();
     });
   }
 
@@ -1323,7 +1383,7 @@ if (finePointer.matches && !reduceMotion.matches && restRows.length) {
         put(reel, 'opacity', '0.000');
         window.clearInterval(ticker);
       }
-      return;
+      return false;
     }
 
     parked = false;
@@ -1340,6 +1400,7 @@ if (finePointer.matches && !reduceMotion.matches && restRows.length) {
         0.88 + shown * 0.12
       ).toFixed(4)})`
     );
+    return true;
   });
 }
 
@@ -1402,10 +1463,13 @@ for (const row of restRows) {
       html.classList.remove('is-nav-scrim', 'is-nav-scrim-dark');
       return;
     }
-    html.classList.toggle('is-nav-scrim', window.scrollY > 8);
-    if (stage) {
-      const box = stage.getBoundingClientRect();
-      html.classList.toggle('is-nav-scrim-dark', box.top <= 8 && box.bottom > 80);
+    const y = window.scrollY;
+    html.classList.toggle('is-nav-scrim', y > 8);
+    if (stage && stageTrackHeight > 0) {
+      html.classList.toggle(
+        'is-nav-scrim-dark',
+        y >= stageTop - 8 && stageTop + stageTrackHeight - y > 80
+      );
     } else {
       html.classList.remove('is-nav-scrim-dark');
     }
@@ -1743,12 +1807,25 @@ for (const row of restRows) {
     if (!raf) raf = requestAnimationFrame(paint);
   }
 
+  let box = null;
+  const refreshBox = () => {
+    box = card.getBoundingClientRect();
+  };
+
+  on(window, 'resize', () => {
+    box = null;
+  });
+
   on(card, 'pointerenter', () => {
     card.classList.add('is-lit');
+    if (card.classList.contains('has-shader')) return;
+    refreshBox();
   });
 
   on(card, 'pointermove', (event) => {
-    const box = card.getBoundingClientRect();
+    // dock-foil.ts owns --spot-x/--spot-y when its WebGL shader is active.
+    if (card.classList.contains('has-shader')) return;
+    if (!box) refreshBox();
     const w = box.width || 1;
     const h = box.height || 1;
     tx = Math.min(1, Math.max(0, (event.clientX - box.left) / w));
@@ -1758,6 +1835,8 @@ for (const row of restRows) {
 
   on(card, 'pointerleave', () => {
     card.classList.remove('is-lit');
+    box = null;
+    if (card.classList.contains('has-shader')) return;
     tx = 0.5;
     ty = 0.4;
     kick();
@@ -1786,6 +1865,8 @@ for (const row of restRows) {
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     remeasure();
+    lastY = -1;
+    kickLoop();
   }
 
   const group = root.querySelector('.work-filter');

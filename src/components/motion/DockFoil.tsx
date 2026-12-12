@@ -12,10 +12,19 @@ export function DockFoil() {
     let cancelled = false;
     let dispose: (() => void) | undefined;
 
+    function markReady() {
+      document.documentElement.dataset.foilReady = "1";
+      document.dispatchEvent(new Event("xerv:foil-ready"));
+    }
+
     async function run() {
-      const { mountDockFoil } = await import("@/components/motion/dock-foil");
-      if (cancelled) return;
-      dispose = await mountDockFoil();
+      try {
+        const { mountDockFoil } = await import("@/components/motion/dock-foil");
+        if (cancelled) return;
+        dispose = await mountDockFoil();
+      } finally {
+        if (!cancelled) markReady();
+      }
     }
 
     void run();

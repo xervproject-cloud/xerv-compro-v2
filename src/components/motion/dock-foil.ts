@@ -163,6 +163,7 @@ export async function mountDockFoil() {
     if (moving || hover > 0.01) {
       raf = requestAnimationFrame(paint);
     } else {
+      mountRef.setSpeed(0);
       raf = 0;
       last = 0;
     }
@@ -172,29 +173,37 @@ export async function mountDockFoil() {
     if (!raf) raf = requestAnimationFrame(paint);
   }
 
+  let box = null;
+  const onResize = () => {
+    box = null;
+  };
   const onEnter = () => {
+    box = card.getBoundingClientRect();
     thover = 1;
     kick();
   };
   const onMove = (event) => {
-    const box = card.getBoundingClientRect();
+    if (!box) box = card.getBoundingClientRect();
     tx = Math.min(1, Math.max(0, (event.clientX - box.left) / (box.width || 1)));
     ty = Math.min(1, Math.max(0, (event.clientY - box.top) / (box.height || 1)));
     kick();
   };
   const onLeave = () => {
+    box = null;
     thover = 0;
     tx = 0.5;
     ty = 0.4;
     kick();
   };
 
+  window.addEventListener("resize", onResize, { passive: true });
   card.addEventListener("pointerenter", onEnter);
   card.addEventListener("pointermove", onMove);
   card.addEventListener("pointerleave", onLeave);
 
   return () => {
     cancelAnimationFrame(raf);
+    window.removeEventListener("resize", onResize);
     card.removeEventListener("pointerenter", onEnter);
     card.removeEventListener("pointermove", onMove);
     card.removeEventListener("pointerleave", onLeave);
