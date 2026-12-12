@@ -17,7 +17,7 @@
         spinStyle.id = "boot-spin-style";
         spinStyle.textContent =
           "@keyframes boot-x-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}" +
-          "html.is-booting .boot-x:not(.is-live){animation:boot-x-spin 1.44s cubic-bezier(0.65,0,0.35,1) 2 both}";
+          "html.is-booting .boot-x:not(.is-live){animation:boot-x-spin 1.44s cubic-bezier(0.65,0,0.35,1) infinite both}";
         (document.head || html).appendChild(spinStyle);
       }
 
