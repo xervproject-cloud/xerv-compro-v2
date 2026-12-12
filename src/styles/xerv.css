@@ -1985,8 +1985,17 @@ html.is-nav-enter.is-nav-in .main {
   color: var(--fg);
   overflow: hidden;
   transition:
+    opacity 0.5s var(--ease),
+    transform 0.5s var(--ease),
     color 0.45s var(--ease),
     background-color 0.45s var(--ease);
+}
+
+.disciplines li.fade.settled {
+  transition:
+    color 0.45s var(--ease),
+    background-color 0.45s var(--ease);
+  transition-delay: 0ms;
 }
 
 .d-blob {
@@ -2246,6 +2255,197 @@ html.is-nav-enter.is-nav-in .main {
   position: relative;
   height: calc(var(--slides, 5) * 135vh);
   scroll-margin-top: -12vh;
+}
+
+.work-carousel {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .stage-track {
+    display: none;
+  }
+
+  .work-carousel {
+    --fg: #f4f3f1;
+    position: relative;
+    display: block;
+    height: calc(100svh + (var(--slides, 6) - 1) * 52svh);
+    color: var(--fg);
+  }
+
+  .work-carousel-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4.5rem 0 1.75rem;
+    overflow: hidden;
+  }
+
+  .work-carousel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 var(--gut) 1.1rem;
+  }
+
+  .work-carousel-count {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: rgba(244, 243, 241, 0.6);
+  }
+
+  .work-carousel-viewport {
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .work-carousel-track {
+    display: flex;
+    gap: 0.875rem;
+    width: max-content;
+    padding: 0 var(--gut);
+    will-change: transform;
+  }
+
+  .work-card {
+    position: relative;
+    flex: 0 0 84vw;
+    min-height: 62svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem 1.35rem 1.6rem;
+    overflow: hidden;
+    border-radius: 1.15rem;
+    background: #0b0a12;
+  }
+
+  .work-card-bg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .work-card-frame {
+    position: absolute;
+    inset: 0;
+    background-position: center 28%;
+    background-size: cover;
+    opacity: 0;
+    transition: opacity 0.45s var(--ease);
+  }
+
+  .work-card-frame.is-active {
+    opacity: 1;
+  }
+
+  .work-card-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 7, 14, 0.18) 0%,
+      rgba(8, 7, 14, 0.45) 45%,
+      rgba(8, 7, 14, 0.92) 100%
+    );
+  }
+
+  .work-card-copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  .work-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(244, 243, 241, 0.65);
+  }
+
+  .work-card-meta span {
+    color: var(--brand-soft);
+  }
+
+  .work-card-name {
+    margin-top: 0.85rem;
+    font-size: clamp(2.1rem, 9.5vw, 3rem);
+    font-weight: 300;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    color: #f7f6f4;
+  }
+
+  .work-card-desc {
+    margin-top: 0.85rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: rgba(244, 243, 241, 0.78);
+  }
+
+  .work-card-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.25rem;
+    padding: 0.68rem 1.15rem;
+    border-radius: 999px;
+    background: #f4f3f1;
+    color: #0b0b0d;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .work-card-go svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .work-carousel-rule {
+    position: relative;
+    display: block;
+    height: 2px;
+    margin: 1.35rem var(--gut) 0;
+    background: rgba(244, 243, 241, 0.16);
+    overflow: hidden;
+  }
+
+  .work-carousel-rule i {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: linear-gradient(
+      90deg,
+      var(--gold) 0%,
+      var(--brand) 48%,
+      var(--brand-hot) 100%
+    );
+    background-size: calc(100% / max(0.001, var(--p, 1))) 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-carousel {
+      height: auto;
+    }
+    .work-carousel-sticky {
+      position: static;
+      height: auto;
+    }
+    .work-carousel-viewport {
+      overflow-x: auto;
+      touch-action: auto;
+    }
+  }
 }
 
 .stage {
@@ -2805,7 +3005,15 @@ html.is-nav-enter.is-nav-in .main {
   gap: 0.35rem 1.5rem;
   padding: 1.15rem 0.9rem;
   border-radius: 3px;
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.5s var(--ease),
+    background 0.4s var(--ease);
+}
+
+.rest-list li.fade.settled {
   transition: background 0.4s var(--ease);
+  transition-delay: 0ms;
 }
 
 @media (min-width: 760px) {

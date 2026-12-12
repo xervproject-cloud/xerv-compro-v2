@@ -153,7 +153,9 @@ function measureStops() {
   /* Where every region begins and ends, before any colour is placed:
      a waypoint has to know how far it is to the *next* region's first
      line, and that is not known until the whole page is measured. */
-  const regions = toneSections.map((section) => {
+  const regions = toneSections
+    .filter((section) => section.getClientRects().length > 0)
+    .map((section) => {
     /* Regions that pin their contents have to be measured by their own
        box: a stuck child's rect reports where it is parked, not where
        it belongs in the document. */
@@ -421,9 +423,10 @@ function fillShotFrames() {
   });
 }
 
-fillShotFrames();
-
-const stageLive = motionOK && track && stage && media && ruleFill && slides.length > 0;
+const mobileStage = window.matchMedia('(max-width: 767px)');
+const stageLive =
+  motionOK && !mobileStage.matches && track && stage && media && ruleFill && slides.length > 0;
+if (stageLive) fillShotFrames();
 const exitTimers = new WeakMap();
 const slideListeners = new Set();
 
@@ -569,8 +572,93 @@ function measureStage() {
   if (tallest) stageCopy.style.minHeight = `${tallest}px`;
 }
 
+const carouselEl = document.querySelector('.work-carousel');
+const carouselTrackEl = carouselEl ? carouselEl.querySelector('.work-carousel-track') : null;
+const carouselCountEl = carouselEl ? carouselEl.querySelector('.work-carousel-count') : null;
+const carouselCards = carouselEl ? Array.from(carouselEl.querySelectorAll('.work-card')) : [];
+const carouselRuleFill = carouselEl ? carouselEl.querySelector('.work-carousel-rule i') : null;
+let carouselTop = 0;
+let carouselRun = 1;
+let carouselMaxX = 0;
+let carouselActive = 0;
+let carouselInView = false;
+let carouselTicker = null;
+
+function cycleCarouselCard(index) {
+  window.clearInterval(carouselTicker);
+  carouselTicker = null;
+  carouselCards.forEach((card, n) => {
+    if (n === index) return;
+    card.querySelectorAll('.work-card-frame').forEach((frame, i) => {
+      frame.classList.toggle('is-active', i === 0);
+    });
+  });
+  if (reduceMotion.matches || !carouselInView || !mobileStage.matches || index < 0) return;
+  const frames = carouselCards[index]
+    ? carouselCards[index].querySelectorAll('.work-card-frame')
+    : [];
+  if (frames.length < 2) return;
+  let i = 0;
+  frames.forEach((frame, n) => {
+    if (frame.classList.contains('is-active')) i = n;
+  });
+  carouselTicker = window.setInterval(() => {
+    frames[i].classList.remove('is-active');
+    i = (i + 1) % frames.length;
+    frames[i].classList.add('is-active');
+  }, SHOT_FRAME_MS);
+}
+
+if (carouselEl && mobileStage.matches && 'IntersectionObserver' in window) {
+  const carouselVis = new IntersectionObserver(
+    (entries) => {
+      carouselInView = entries.some((entry) => entry.isIntersecting);
+      cycleCarouselCard(carouselInView ? carouselActive : -1);
+    },
+    { threshold: 0.05 }
+  );
+  carouselVis.observe(carouselEl);
+  disposers.push(() => {
+    carouselVis.disconnect();
+    window.clearInterval(carouselTicker);
+  });
+}
+
+function measureCarousel() {
+  if (!carouselEl || !carouselTrackEl || !mobileStage.matches || !motionOK) {
+    carouselMaxX = 0;
+    return;
+  }
+  carouselTop = carouselEl.getBoundingClientRect().top + window.scrollY;
+  carouselRun = Math.max(1, carouselEl.offsetHeight - window.innerHeight);
+  carouselMaxX = Math.max(0, carouselTrackEl.scrollWidth - carouselEl.clientWidth);
+}
+
+function paintCarousel(y) {
+  if (!carouselTrackEl || !mobileStage.matches || !motionOK || carouselMaxX <= 0) return;
+  const progress = clamp01((y - carouselTop) / carouselRun);
+  const x = progress * carouselMaxX;
+  put(carouselTrackEl, 'transform', `translate3d(${(-x).toFixed(1)}px, 0, 0)`);
+  if (carouselRuleFill) {
+    put(carouselRuleFill, 'transform', `scaleX(${progress.toFixed(4)})`);
+    put(carouselRuleFill, '--p', progress.toFixed(4));
+  }
+
+  const next = Math.round(progress * (carouselCards.length - 1));
+  if (next !== carouselActive) {
+    carouselActive = next;
+    if (carouselCountEl) {
+      carouselCountEl.textContent = `${String(next + 1).padStart(2, '0')} / ${String(
+        carouselCards.length
+      ).padStart(2, '0')}`;
+    }
+    cycleCarouselCard(next);
+  }
+}
+
 function measureParallax() {
   measureStage();
+  measureCarousel();
 }
 
 function paintParallax(y) {
@@ -765,6 +853,7 @@ function tick(time) {
     lastY = y;
     paintTone(y);
     paintSpy(y);
+    paintCarousel(y);
     busy = true;
   }
 
@@ -809,6 +898,7 @@ on(window, 'resize', () => {
 remeasure();
 paintTone(window.scrollY);
 paintSpy(window.scrollY);
+paintCarousel(window.scrollY);
 paintParallax(smoothY);
 kickLoop();
 
@@ -1465,7 +1555,7 @@ for (const row of restRows) {
     }
     const y = window.scrollY;
     html.classList.toggle('is-nav-scrim', y > 8);
-    if (stage && stageTrackHeight > 0) {
+    if (stageLive && stage && stageTrackHeight > 0) {
       html.classList.toggle(
         'is-nav-scrim-dark',
         y >= stageTop - 8 && stageTop + stageTrackHeight - y > 80
